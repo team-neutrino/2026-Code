@@ -227,7 +227,7 @@ public class Turret extends SubsystemBase {
             if (m_toggle) {
                 m_targetAngle = calculateRobotRelativeTargetAngle();
             }
-            
+
         });
     }
 

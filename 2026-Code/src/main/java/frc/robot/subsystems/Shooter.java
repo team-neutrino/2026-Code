@@ -289,7 +289,7 @@ public class Shooter extends SubsystemBase {
 
         controlHoodMotor();
         controlShooterMotor();
-        System.out.println(shooterArbiter.readyToFire());
+        // System.out.println(shooterArbiter.readyToFire());
     }
 
     /**
@@ -326,12 +326,12 @@ public class Shooter extends SubsystemBase {
     public Command shootingSpeedJoystick(CommandXboxController joystick) {
         return run(() -> {
             double magnitude = -joystick.getLeftY() * 2500;
-            magnitude = MathUtil.clamp(magnitude, 0, 2500);
+            magnitude = MathUtil.clamp(magnitude, 0, 3000);
             System.out.println(magnitude);
             if (magnitude != 0) {
                 m_targetShooterRpm = magnitude;
             } else {
-                m_targetShooterRpm = 1000;
+                m_targetShooterRpm = 1500;
             }
         });
     }
